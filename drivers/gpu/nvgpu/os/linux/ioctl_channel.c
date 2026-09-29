@@ -11,11 +11,10 @@
 #include <linux/dma-buf.h>
 #include <linux/poll.h>
 #if defined(CONFIG_TEGRA_GK20A_NVHOST_HOST1X) && defined(__KERNEL__)
-#include <linux/host1x-next.h>
-#else
+#include <linux/host1x.h>
+#endif
 #define HOST1X_GLOBAL_TO_LOCAL_SYNCPOINT(id)	(id)
 #define HOST1X_LOCAL_TO_GLOBAL_SYNCPOINT(id, node_id)	(id)
-#endif
 #include <uapi/linux/nvgpu.h>
 
 #include <nvgpu/semaphore.h>

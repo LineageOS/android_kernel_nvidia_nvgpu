@@ -10,10 +10,9 @@
 #endif
 
 #if defined(CONFIG_TEGRA_GK20A_NVHOST_HOST1X) && defined(__KERNEL__)
-#include <linux/host1x-next.h>
-#else
-#define HOST1X_GLOBAL_TO_LOCAL_SYNCPOINT(id)    (id)
+#include <linux/host1x.h>
 #endif
+#define HOST1X_GLOBAL_TO_LOCAL_SYNCPOINT(id)    (id)
 
 #include <nvgpu/kmem.h>
 #include <nvgpu/log.h>

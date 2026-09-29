@@ -22,7 +22,10 @@
 #ifdef CONFIG_TEGRA_HOST1X_EMU_DBG_SYMBL
 #include <linux/host1x-dispatch.h>
 #else
-#include <linux/host1x-next.h>
+#include <linux/host1x.h>
+#define HOST1X_GLOBAL_TO_LOCAL_SYNCPOINT(id)    (id)
+#define HOST1X_LOCAL_TO_GLOBAL_SYNCPOINT(id, node_id)	(id)
+#define HOST1X_SYNCPT_GPU               (1 << 2)
 #endif
 
 #if defined(CONFIG_NVGPU_HAL_NON_FUSA) && defined(CONFIG_NVGPU_NEXT)
@@ -547,6 +550,11 @@ int nvgpu_nvhost_fence_num_pts(struct dma_fence *fence)
 	return 1;
 }
 
+static int host1x_fence_get_node(struct dma_fence *fence)
+{
+	return 0;
+}
+
 static int nvgpu_nvhost_translate_local_to_global_syncptid(
 		struct dma_fence *fence,
 		struct nvhost_ctrl_sync_fence_info *info)
@@ -579,8 +587,8 @@ int nvgpu_nvhost_fence_foreach_pt(struct dma_fence *fence,
 			return -EINVAL;
 
 		for (i = 0; i < array->num_fences; ++i) {
-			err = host1x_fence_extract(array->fences[i], &info.id,
-				&info.thresh);
+			err = host1x_fence_extract(array->fences[i], NULL,
+				&info.id, &info.thresh);
 
 			if (err)
 				return err;
@@ -602,7 +610,8 @@ int nvgpu_nvhost_fence_foreach_pt(struct dma_fence *fence,
 				continue;
 			}
 
-			err = host1x_fence_extract(child, &info.id, &info.thresh);
+			err = host1x_fence_extract(child, NULL, &info.id,
+					&info.thresh);
 			if (err == -EINVAL && dma_fence_is_signaled(child)) {
 				/* Likely stub fence */
 				dma_fence_put(iter_fence);
@@ -624,7 +633,7 @@ int nvgpu_nvhost_fence_foreach_pt(struct dma_fence *fence,
 			dma_fence_put(iter_fence);
 		}
 	} else {
-		err = host1x_fence_extract(fence,
+		err = host1x_fence_extract(fence, NULL,
 				&info.id, &info.thresh);
 		if (err)
 			return err;
