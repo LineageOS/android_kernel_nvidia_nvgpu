@@ -687,7 +687,7 @@ s32 nvgpu_clk_arb_find_slave_points(struct nvgpu_clk_arb *arb,
 		if (table == NULL) {
 			continue;
 		}
-		if ((table->gpc2clk_num_points == 0U)) {
+		if (table->gpc2clk_num_points == 0U) {
 			nvgpu_err(arb->g, "found empty table");
 			status = -EINVAL; ;
 		}
