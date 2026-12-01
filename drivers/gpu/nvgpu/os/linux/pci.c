@@ -289,13 +289,17 @@ static int nvgpu_pci_get_platform_data(struct gk20a_platform *platform, int inde
 {
 	struct gk20a_platform *nvgpu_gb10b_pci_device[] = {
 #if defined(CONFIG_NVGPU_NON_FUSA) && defined(CONFIG_NVGPU_GB10B)
+#ifdef CONFIG_NVGPU_GR_VIRTUALIZATION
 	&gb10b_vf_tegra_platform,
+#endif
 	&gb10b_pci_tegra_platform,
 #endif
 	};
 	struct gk20a_platform *nvgpu_gb20c_pci_device[] = {
 #if defined(CONFIG_NVGPU_NON_FUSA) && defined(CONFIG_NVGPU_GB20C)
+#ifdef CONFIG_NVGPU_GR_VIRTUALIZATION
 	&gb20c_vf_tegra_platform,
+#endif
 	&gb20c_pci_tegra_platform,
 #endif
 	};
